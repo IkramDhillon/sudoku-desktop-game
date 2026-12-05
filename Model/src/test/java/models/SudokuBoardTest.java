@@ -28,6 +28,17 @@ public class SudokuBoardTest {
         // printBoard(sudokuBoard);
     }
 
+    @Test
+    void testCheckEndGame() throws FillingBoardSudokuException {
+        SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+        assertFalse(sudokuBoard.checkEndGame());
+
+        sudokuBoard.solveGame();
+
+        assertTrue(sudokuBoard.checkEndGame());
+    }
+
     @RepeatedTest(10)
     void testFillBoardSubsequentCalls() {
         SudokuBoard sudokuBoard1 = new SudokuBoard(new BacktrackingSudokuSolver());
